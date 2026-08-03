@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  >
+  <meta name="theme-color" content="#000000">
+  <title>GARGANTUA — Schwarzschild Black Hole Raytracer</title>
+
+  <link rel="stylesheet" href="./styles.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js",
+      "three/addons/": "./vendor/addons/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <canvas
+    id="viewport"
+    aria-label="Schwarzschild black hole raytracer"
+  ></canvas>
+
+  <!--
+    不依赖 hidden 的浏览器默认样式。
+    每个覆盖层都使用明确的 CSS 状态类控制。
+  -->
+  <section id="loading" class="overlay overlay--visible">
+    <div class="loader"></div>
+    <h1>GARGANTUA</h1>
+    <p id="loading-detail">BOOTSTRAPPING RENDERER</p>
+  </section>
+
+  <section id="fatal" class="overlay overlay--hidden" role="alert">
+    <div class="fatal-card">
+      <p class="fatal-kicker">GARGANTUA RUNTIME DIAGNOSTICS</p>
+      <h1 id="fatal-title">INITIALIZATION FAILURE</h1>
+      <p id="fatal-message">未知错误</p>
+
+      <pre id="fatal-details"></pre>
+
+      <div class="fatal-actions">
+        <button id="retry-button">RETRY</button>
+        <button id="copy-error-button">COPY ERROR</button>
+        <button id="safe-mode-button">SAFE MODE</button>
+      </div>
+    </div>
+  </section>
+
+  <header id="topbar" class="ui-layer">
+    <div class="brand">
+      <strong>GARGANTUA</strong>
+      <span>SCHWARZSCHILD NULL-GEODESIC RAYTRACER / V2</span>
+    </div>
+
+    <div class="top-actions interactive">
+      <button id="quality-button">HIGH</button>
+      <button id="music-button">MUSIC OFF</button>
+      <button id="panel-button">PARAMETERS</button>
+    </div>
+  </header>
+
+  <aside id="panel" class="interactive">
+    <header class="panel-header">
+      <div>
+        <strong>PHYSICAL / OPTICAL PARAMETERS</strong>
+        <small>21 LIVE CONTROLS</small>
+      </div>
+      <button id="panel-close" aria-label="关闭参数面板">×</button>
+    </header>
+
+    <div id="controls"></div>
+
+    <footer class="panel-footer">
+      <button id="reset-button">RESET</button>
+      <button id="save-button">SAVE</button>
+    </footer>
+  </aside>
+
+  <nav id="presets" class="ui-layer interactive">
+    <button data-view="0">
+      <b>01</b>
+      <span>APPROACH</span>
+    </button>
+    <button data-view="1">
+      <b>02</b>
+      <span>EDGE</span>
+    </button>
+    <button data-view="2">
+      <b>03</b>
+      <span>POLAR</span>
+    </button>
+    <button data-view="3">
+      <b>04</b>
+      <span>PHOTON SPHERE</span>
+    </button>
+  </nav>
+
+  <section id="hud" class="ui-layer">
+    <div class="reticle"></div>
+
+    <div class="hud-column hud-left">
+      <div><span>METRIC</span><b>SCHWARZSCHILD</b></div>
+      <div><span>INTEGRATOR</span><b>SYMPLECTIC RK2</b></div>
+      <div><span>FRAME</span><b id="fps-label">-- FPS</b></div>
+      <div><span>GPU</span><b id="gpu-label">DETECTING</b></div>
+    </div>
+
+    <div class="hud-column hud-right">
+      <div><span>VIEW</span><b id="view-label">APPROACH</b></div>
+      <div><span>QUALITY</span><b id="quality-label">HIGH</b></div>
+      <div><span>DEBUG</span><b id="debug-label">BEAUTY</b></div>
+      <div><span>STATUS</span><b id="status-label">STARTING</b></div>
+    </div>
+
+    <div class="shortcuts">
+      <span>DRAG ORBIT</span>
+      <span>WHEEL ZOOM</span>
+      <span>SPACE CINEMA</span>
+      <span>ALT+0–9 DEBUG</span>
+      <span>1–4 VIEW</span>
+      <span>S SCREENSHOT</span>
+    </div>
+  </section>
+
+  <div id="cinema-label" class="floating-label">
+    CINEMATIC AUTOPILOT
+  </div>
+
+  <div id="debug-label-banner" class="floating-label">
+    DEBUG VIEW
+  </div>
+
+  <div id="toast"></div>
+
+  <audio
+    id="ambient"
+    src="./assets/ambient.wav"
+    preload="none"
+    loop
+  ></audio>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
